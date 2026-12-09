@@ -270,7 +270,7 @@ async function searchBraveWeb(query, options = {}) {
   }
   const response = await fetch(url, {
     headers: { "Accept": "application/json", "X-Subscription-Token": key },
-    signal: AbortSignal.timeout(15000)
+    signal: AbortSignal.timeout(9000)
   });
   if (!response.ok) {
     const detail = (await response.text()).slice(0, 500);
@@ -309,8 +309,8 @@ function wantsCalendarResearch(message) {
 function wantsReleaseResearch(message) {
   const text = String(message || "").trim();
   // Perguntas sobre lançamento, disponibilidade e adiamentos mudam com o tempo.
-  return /\\b(lancamento|lançamento|foi lancado|foi lançado|ja lancou|já lançou|esta lancado|está lançado|quando lanc[aou]|quando lança|data de lancamento|data de lançamento|adiad[oa]|estreou|estreia|disponivel|disponível)\\b/i.test(text) &&
-    /\\b(gta|jogo|game|filme|serie|série|temporada|console|celular|produto|aplicativo|app)\\b/i.test(text);
+  return /\b(lancamento|lançamento|foi lancado|foi lançado|ja lancou|já lançou|esta lancado|está lançado|quando lanc[aou]|quando lança|data de lancamento|data de lançamento|adiad[oa]|estreou|estreia|disponivel|disponível)\b/i.test(text) &&
+    /\b(gta|jogo|game|filme|serie|série|temporada|console|celular|produto|aplicativo|app)\b/i.test(text);
 }
 function wantsCurrentResearch(message) {
   const text = String(message || "").trim();
@@ -325,12 +325,12 @@ function wantsCurrentResearch(message) {
   // Datas comemorativas e perguntas sobre dias da semana dependem do ano atual.
   if (wantsCalendarResearch(text)) return true;
 
-  // Pesquisas explícitas, assuntos atuais e perguntas informativas de conhecimento geral.
+  // Pesquisas explícitas e assuntos que dependem claramente de dados atuais.
   const explicitSearch = /\b(pesquis(a|as|e|em|ar)|pesquise(m)?|pesquisar|procure(m)? na internet|busque(m)? na internet|na internet|na web|fontes|refer[eê]ncias|not[ií]cias|news|atualizad[oa]s?|mais recente(s)?|[uú]ltimas?|hoje|agora|pre[cç]o atual|cota[cç][aã]o|quem ganhou|resultado de hoje|jogos?|partidas?|placar|futebol|classifica[cç][aã]o|tabela|look up|search the web|latest|current news)\b/i.test(text);
 
-  const knowledgeQuestion = /^(quem|o que|qual|quais|quando|onde|por que|porque|como|explique|explique-me|me explique|me fala|me fale|fale sobre|conte sobre|resuma|resumo de|defina|qual foi|quem foi|quem foram|o que aconteceu|como funciona|para que serve)\b/i.test(text);
-
-  return explicitSearch || knowledgeQuestion;
+  // Perguntas comuns de conhecimento não disparam pesquisa automaticamente.
+  // Isso evita adicionar vários segundos a respostas que a IA já sabe produzir.
+  return explicitSearch;
 }
 function demoAnswer(message, mode) {
   const question = message.trim();
@@ -405,14 +405,14 @@ async function callCloudflareFallback(message, history, mode, footballContext, w
 
 function buildConversationInput(message, history, footballContext) {
   const turns = Array.isArray(history)
-    ? history.slice(-12).filter((item) =>
+    ? history.slice(-8).filter((item) =>
         item &&
         (item.role === "user" || item.role === "assistant") &&
         typeof item.content === "string" &&
         item.content.trim()
       ).map((item) => ({
         role: item.role,
-        content: item.content.trim().slice(0, 3000)
+        content: item.content.trim().slice(0, 1800)
       }))
     : [];
 
