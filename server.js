@@ -312,6 +312,23 @@ function wantsReleaseResearch(message) {
   return /\b(lancamento|lançamento|foi lancado|foi lançado|ja lancou|já lançou|esta lancado|está lançado|quando lanc[aou]|quando lança|data de lancamento|data de lançamento|adiad[oa]|estreou|estreia|disponivel|disponível)\b/i.test(text) &&
     /\b(gta|jogo|game|filme|serie|série|temporada|console|celular|produto|aplicativo|app)\b/i.test(text);
 }
+function getCurrentResearchQuery(message) {
+  const raw = String(message || "").trim();
+  if (!raw) return "";
+  // Em mensagens com várias perguntas numeradas, pesquisa somente as linhas atuais.
+  const questions = raw
+    .split(/\n|(?=\s*\d{1,2}[.)]\s+)/)
+    .map((line) => line.replace(/^\s*\d{1,2}[.)]\s*/, "").trim())
+    .filter(Boolean);
+  const currentQuestions = questions.filter((line) =>
+    wantsReleaseResearch(line) ||
+    wantsSportsStats(line) ||
+    wantsCalendarResearch(line) ||
+    /\b(pesquis(a|e|ar)|na internet|na web|fontes|refer[eê]ncias|not[ií]cias|news|atualizad[oa]s?|mais recente(s)?|novidades|[uú]ltimas?|hoje|agora|latest|current news)\b/i.test(line)
+  );
+  return currentQuestions.length ? currentQuestions.join("; ") : raw;
+}
+
 function wantsCurrentResearch(message) {
   const text = String(message || "").trim();
   if (!text || text.length < 3) return false;
@@ -467,21 +484,22 @@ app.post("/api/assistant", assistantLimit, async (req, res) => {
     // Pesquisa externa opcional; a chave fica somente nas variáveis do servidor.
     if (wantsWebSearch && process.env.BRAVE_SEARCH_API_KEY) {
       try {
-        const isBreaking = /\b(hoje|agora|ao vivo|últimas horas)\b/i.test(message);
-        const isRecent = /\b(últim[oa]s?|atual|atualizado|notícias|news|nesta semana|este mês|recente)\b/i.test(message);
+        const researchQuery = getCurrentResearchQuery(message);
+        const isBreaking = /\b(hoje|agora|ao vivo|últimas horas)\b/i.test(researchQuery);
+        const isRecent = /\b(últim[oa]s?|atual|atualizado|notícias|news|nesta semana|este mês|recente|novidades)\b/i.test(researchQuery);
         const freshness = isBreaking ? "pd" : isRecent ? "pw" : undefined;
-        const sportsStatsQuestion = wantsSportsStats(message);
-        const calendarQuestion = wantsCalendarResearch(message);
+        const sportsStatsQuestion = wantsSportsStats(researchQuery);
+        const calendarQuestion = wantsCalendarResearch(researchQuery);
         const currentYear = new Date().getFullYear();
-        const hasExplicitYear = /\b(?:19|20)\d{2}\b/.test(message);
-        const releaseQuestion = wantsReleaseResearch(message);
+        const hasExplicitYear = /\b(?:19|20)\d{2}\b/.test(researchQuery);
+        const releaseQuestion = wantsReleaseResearch(researchQuery);
         const searchQuery = releaseQuestion
-          ? message + " informação oficial lançamento disponibilidade situação atual " + currentYear
+          ? researchQuery + " informação oficial lançamento disponibilidade situação atual " + currentYear
           : sportsStatsQuestion
-            ? message + " estatísticas oficiais atualizadas " + currentYear
+            ? researchQuery + " estatísticas oficiais atualizadas " + currentYear
             : calendarQuestion && !hasExplicitYear
-              ? message + " calendário " + currentYear
-              : message;
+              ? researchQuery + " calendário " + currentYear
+              : researchQuery;
         webSources = await searchBraveWeb(searchQuery, {
           freshness: sportsStatsQuestion || calendarQuestion || releaseQuestion ? undefined : freshness,
           count: sportsStatsQuestion || calendarQuestion || releaseQuestion ? 10 : 8
