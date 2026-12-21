@@ -22,10 +22,45 @@ section{padding:100px 0}.section-head{display:flex;justify-content:space-between
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:850px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 24px;background:#0b1710;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.bio-grid,.legacy{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:16px}.hero{min-height:590px}}
 @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{height:66px}.links{top:66px}.hero{min-height:570px}.hero-content{padding:80px 0 110px}.hero h1{font-size:76px}.statgrid{grid-template-columns:1fr 1fr}.stat{padding:17px;border-bottom:1px solid var(--line)}.stat:nth-child(2){border-right:0}.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}.stat strong{font-size:35px}section{padding:72px 0}.timeline,.cards,.business-grid{grid-template-columns:1fr}.career-row{grid-template-columns:1fr 1fr}.career-row span:nth-child(3),.career-row span:nth-child(4){display:none}.bio-visual{min-height:300px}.bio-mark{font-size:78px}}
+
+/* Interatividade e microanimações */
+html{scroll-behavior:smooth}
+.hero:before{animation:numberFloat 9s ease-in-out infinite alternate}
+@keyframes numberFloat{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(18px) rotate(2deg)}}
+.btn,.club,.card,.business-item{will-change:transform}
+.club:hover,.card:hover,.business-item:hover{box-shadow:0 18px 45px #0005}
+.stat strong{font-variant-numeric:tabular-nums}
+#desafio{background:radial-gradient(ellipse at 15% 20%,#284b2b55,transparent 50%),#07110d}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gamebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px}
+.gamebox h3{font:700 30px "Barlow Condensed";margin:0 0 8px}
+.gamebox p{color:var(--muted);font-size:13px}
+.pitch{height:190px;border:2px solid #b5d68a66;border-radius:10px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#1b512e 0 10%,#205a33 10% 20%);display:flex;align-items:center;justify-content:center;margin:18px 0}
+.pitch:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff66;border-radius:6px}
+.goal{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:65px;height:90px;border:4px solid #eee;border-right:0;background:#ffffff15}
+.keeper{position:absolute;right:38px;top:50%;font-size:34px;transition:transform .45s}
+.ball{position:absolute;left:25%;top:50%;font-size:30px;transition:all .55s cubic-bezier(.2,.8,.2,1);z-index:2}
+.ball.kick-left{left:78%;top:25%;transform:scale(.65) rotate(500deg)}
+.ball.kick-center{left:80%;top:48%;transform:scale(.65) rotate(500deg)}
+.ball.kick-right{left:78%;top:72%;transform:scale(.65) rotate(500deg)}
+.game-actions{display:flex;gap:8px;flex-wrap:wrap}
+.game-actions button,.answer{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:10px 15px;border-radius:7px;cursor:pointer;transition:.2s}
+.game-actions button:hover,.answer:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.game-actions button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.scoreline{display:flex;gap:22px;margin-top:12px;color:var(--muted);font-size:12px}
+.scoreline strong{color:var(--lime);font-size:19px}
+.quiz-question{font-size:16px!important;color:var(--text)!important;font-weight:700}
+.answers{display:grid;gap:8px;margin-top:14px}
+.answer{width:100%;text-align:left}
+.answer.correct{background:#c6f36a22;border-color:var(--lime);color:var(--lime)}
+.answer.wrong{background:#e76c6c22;border-color:#e76c6c;color:#ffb3b3}
+.game-feedback{min-height:24px;color:var(--lime);font-size:12px;margin-top:12px}
+@media(max-width:700px){.game-grid{grid-template-columns:1fr}.gamebox{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio">NEYMAR<span>.</span>JR</a><nav class="links" id="navlinks"><a href="#historia">História</a><a href="#carreira">Carreira</a><a href="#titulos">Conquistas</a><a href="#negocios">Negócios</a><a href="#legado">Legado</a></nav><button class="menu" id="menubtn" aria-label="Abrir menu">MENU ☰</button></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio">NEYMAR<span>.</span>JR</a><nav class="links" id="navlinks"><a href="#historia">História</a><a href="#carreira">Carreira</a><a href="#titulos">Conquistas</a><a href="#negocios">Negócios</a><a href="#legado">Legado</a><a href="#desafio">Jogar</a></nav><button class="menu" id="menubtn" aria-label="Abrir menu">MENU ☰</button></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Especial independente · Futebol brasileiro</div><h1>NEYMAR<br><em>JR.</em></h1><p>Talento, criatividade e uma trajetória que atravessou continentes. Conheça a carreira, os títulos, os projetos e o impacto de um dos nomes mais reconhecidos do futebol brasileiro.</p><div class="actions"><a class="btn primary" href="#carreira">Explorar carreira ↗</a><a class="btn ghost" href="#negocios">Além do futebol</a></div></div></section>
 <div class="wrap stats"><div class="statgrid"><div class="stat"><strong>1992</strong><small>Ano de nascimento</small></div><div class="stat"><strong>80</strong><small>Gols pelo Brasil*</small></div><div class="stat"><strong>2011</strong><small>Libertadores</small></div><div class="stat"><strong>2015</strong><small>Champions League</small></div></div></div>
@@ -65,10 +100,53 @@ section{padding:100px 0}.section-head{display:flex;justify-content:space-between
 <section id="legado"><div class="wrap reveal"><div class="section-head"><div><div class="tag">07 / Influência</div><h2>O legado<br>em movimento.</h2></div><p>Mais do que números, a carreira de Neymar ajuda a contar uma fase do futebol marcada pela força das redes sociais, pelo alcance global dos atletas e pela criatividade brasileira.</p></div><div class="legacy"><div class="legacy-panel"><h3>Dentro de campo</h3><p>Drible curto, improviso, visão de jogo e capacidade de criar oportunidades em espaços reduzidos são características frequentemente associadas ao seu estilo. Seu repertório técnico influenciou jovens jogadores no Brasil e em outros países.</p></div><div class="legacy-panel"><h3>Fora de campo</h3><p>O Instituto Projeto Neymar Jr. é uma das iniciativas sociais mais conhecidas associadas ao atleta e à família. Sua atuação pública também mostra como esporte, entretenimento, publicidade e projetos comunitários podem se conectar.</p></div></div></div></section>
 <section style="padding-top:30px"><div class="wrap"><div class="section-head"><div><div class="tag">08 / Referências</div><h2>Fontes &<br>verificação.</h2></div><p>Links para fontes primárias e bases consultadas. Para fatos recentes, confira sempre a publicação original e a data da atualização.</p></div><div class="legacy"><div class="legacy-panel"><h3>Clubes e estatísticas</h3><div class="source-list"><a href="https://www.santosfc.com.br/" target="_blank" rel="noopener">Santos FC — site oficial ↗</a><a href="https://www.fcbarcelona.com/" target="_blank" rel="noopener">FC Barcelona — site oficial ↗</a><a href="https://www.psg.fr/" target="_blank" rel="noopener">Paris Saint-Germain — site oficial ↗</a><a href="https://www.fotmob.com/pt-BR/players/19533/neymar" target="_blank" rel="noopener">FotMob — histórico estatístico ↗</a><a href="https://www.fcbarcelona.com/en/news/3925551/neymar-da-silva/amp" target="_blank" rel="noopener">Barcelona — perfil e títulos ↗</a></div></div><div class="legacy-panel"><h3>Negócios e projetos</h3><div class="source-list"><a href="https://nrsports.com.br/sobre/" target="_blank" rel="noopener">NR Sports — sobre a empresa ↗</a><a href="https://institutoneymarjr.org.br/quem-somos/" target="_blank" rel="noopener">Instituto Neymar Jr. — quem somos ↗</a><a href="https://www.investnews.com.br/financas/neymar-negocios-empresas-marca/" target="_blank" rel="noopener">InvestNews — negócios ligados à marca ↗</a><a href="https://www.reuters.com/sports/soccer/neymar-leaves-al-hilal-by-mutual-agreement-2025-01-28/" target="_blank" rel="noopener">Reuters — saída do Al-Hilal ↗</a></div></div></div></div></section>
 </main>
+
+<section id="desafio"><div class="wrap reveal"><div class="section-head"><div><div class="tag">09 / Área interativa</div><h2>Hora de<br>jogar.</h2></div><p>Chega de só ler: testa tua pontaria e vê quanto você sabe sobre a carreira do Neymar. As brincadeiras funcionam direto no celular.</p></div>
+<div class="game-grid">
+<div class="gamebox"><div class="tag">Mini game · Pênaltis</div><h3>Desafio da cobrança</h3><p>Escolha um canto e tente marcar. O goleiro também escolhe um lado. Você tem cinco cobranças!</p>
+<div class="pitch" aria-label="Campo de futebol"><div class="goal"></div><div class="keeper" id="keeper">🧤</div><div class="ball" id="ball">⚽</div></div>
+<div class="game-actions" id="shootButtons"><button data-shot="left">⬉ Esquerda</button><button data-shot="center">⬆ Centro</button><button data-shot="right">⬈ Direita</button></div>
+<div class="scoreline"><span>Gols <strong id="goals">0</strong></span><span>Defesas <strong id="saves">0</strong></span><span>Chutes <strong id="shots">0/5</strong></span></div><div class="game-feedback" id="shotFeedback" aria-live="polite">Escolha onde bater!</div><button class="btn ghost" id="resetGame" style="margin-top:8px">Recomeçar</button>
+</div>
+<div class="gamebox"><div class="tag">Quiz · Neymar Jr.</div><h3>Você conhece a história?</h3><p id="quizCount">Pergunta 1 de 4</p><p class="quiz-question" id="quizQuestion">Em qual clube Neymar estreou como profissional?</p><div class="answers" id="quizAnswers"><button class="answer" data-answer="0">Santos</button><button class="answer" data-answer="1">Barcelona</button><button class="answer" data-answer="2">PSG</button></div><div class="game-feedback" id="quizFeedback" aria-live="polite"></div><div class="scoreline"><span>Pontos <strong id="quizScore">0</strong></span></div><button class="btn ghost" id="nextQuestion" style="margin-top:12px" disabled>Próxima pergunta</button>
+</div></div></div></section>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="#inicio">NEYMAR<span>.</span>JR</a><p>Especial independente sobre carreira e legado.</p></div><p class="disclaimer">Este site é um projeto editorial independente, sem vínculo oficial com Neymar Jr., seus representantes, clubes ou empresas citadas. Marcas e nomes pertencem aos seus respectivos titulares. Conteúdo sujeito a atualização; imagens e direitos de terceiros devem ser respeitados.</p><p>© 2026 · Feito para informar.</p></div></footer>
 <script>
 const menu=document.getElementById('menubtn'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 document.querySelectorAll('#filters button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.career-row[data-region]').forEach(row=>row.style.display=btn.dataset.filter==='all'||row.dataset.region===btn.dataset.filter?'grid':'none')}));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Mini game de pênaltis */
+(()=>{
+ const ball=document.getElementById('ball'),keeper=document.getElementById('keeper'),buttons=[...document.querySelectorAll('#shootButtons button')];
+ const goalsEl=document.getElementById('goals'),savesEl=document.getElementById('saves'),shotsEl=document.getElementById('shots'),feedback=document.getElementById('shotFeedback');
+ let goals=0,saves=0,shots=0,locked=false;
+ function reset(){goals=0;saves=0;shots=0;locked=false;goalsEl.textContent=0;savesEl.textContent=0;shotsEl.textContent='0/5';feedback.textContent='Escolha onde bater!';ball.className='ball';keeper.style.transform='translateY(-50%)';buttons.forEach(b=>b.disabled=false)}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  if(locked||shots>=5)return;locked=true;buttons.forEach(x=>x.disabled=true);
+  const shot=b.dataset.shot,defense=['left','center','right'][Math.floor(Math.random()*3)];
+  ball.className='ball kick-'+shot;
+  keeper.style.transform='translateY(-50%) translateY('+(defense==='left'?-42:defense==='right'?42:0)+'px) translateX(-12px)';
+  shots++;if(shot!==defense){goals++;feedback.textContent='GOOOOL! Você acertou o canto!';}else{saves++;feedback.textContent='O goleiro defendeu! Tenta a próxima.'}
+  goalsEl.textContent=goals;savesEl.textContent=saves;shotsEl.textContent=shots+'/5';
+  setTimeout(()=>{ball.className='ball';keeper.style.transform='translateY(-50%)';if(shots===5){feedback.textContent='Fim de jogo: '+goals+' gol(s) em 5 cobranças!';}else{locked=false;buttons.forEach(x=>x.disabled=false)}},850);
+ }));
+ document.getElementById('resetGame').addEventListener('click',reset);
+})();
+/* Quiz */
+(()=>{
+ const questions=[
+  {q:'Em qual clube Neymar estreou como profissional?',a:['Santos','Barcelona','PSG'],c:0},
+  {q:'Em que ano o Barcelona venceu a Champions com Neymar?',a:['2011','2015','2018'],c:1},
+  {q:'Qual medalha Neymar conquistou nos Jogos do Rio em 2016?',a:['Prata','Bronze','Ouro'],c:2},
+  {q:'Qual é o nome do projeto social associado a Neymar em Praia Grande?',a:['Instituto Projeto Neymar Jr.','NJR Academy','Fundação Barcelona'],c:0}
+ ];
+ let index=0,score=0,answered=false;
+ const q=document.getElementById('quizQuestion'),opts=document.getElementById('quizAnswers'),count=document.getElementById('quizCount'),scoreEl=document.getElementById('quizScore'),feedback=document.getElementById('quizFeedback'),next=document.getElementById('nextQuestion');
+ function render(){answered=false;const item=questions[index];count.textContent='Pergunta '+(index+1)+' de '+questions.length;q.textContent=item.q;feedback.textContent='';next.disabled=true;next.textContent=index===questions.length-1?'Ver resultado':'Próxima pergunta';opts.innerHTML='';item.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=answer;b.addEventListener('click',()=>choose(i,b));opts.appendChild(b)})}
+ function choose(choice,button){if(answered)return;answered=true;const item=questions[index];[...opts.children].forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct')});if(choice===item.c){score++;feedback.textContent='Resposta certa! Mandou bem.'}else{button.classList.add('wrong');feedback.textContent='Quase! A resposta certa está destacada.'}scoreEl.textContent=score;next.disabled=false}
+ next.addEventListener('click',()=>{if(index<questions.length-1){index++;render()}else{q.textContent='Você fez '+score+' de '+questions.length+' pontos!';opts.innerHTML='';feedback.textContent=score===4?'Craque! Você conhece muito a história.':'Boa partida! Explore o site e tente de novo.';next.textContent='Jogar novamente';next.disabled=false;next.onclick=()=>{index=0;score=0;scoreEl.textContent=0;next.onclick=null;render()}}});
+ render();
+})();
 </script>
 </body></html>
