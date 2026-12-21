@@ -57,14 +57,46 @@ html{scroll-behavior:smooth}
 .game-feedback{min-height:24px;color:var(--lime);font-size:12px;margin-top:12px}
 @media(max-width:700px){.game-grid{grid-template-columns:1fr}.gamebox{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Visual upgrade: fotografia editorial */
+.hero{background-image:linear-gradient(90deg,#06100deF 0%,#07110dc9 42%,#07110d55 100%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20Junior%20the%20Future%20of%20Brazil.jpg?width=1500');background-size:cover;background-position:center 36%}
+.hero:before{z-index:1;color:#ffffff12;right:0}
+.hero-content{max-width:690px}
+.hero h1{text-shadow:0 8px 35px #0008}
+.photo-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.photo-card{position:relative;min-height:330px;border-radius:10px;overflow:hidden;background:#14251c;border:1px solid var(--line);isolation:isolate}
+.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.photo-card:hover img{transform:scale(1.07)}
+.photo-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06100df2 0%,#06100d05 75%);z-index:-1}
+.photo-caption{position:absolute;left:20px;right:20px;bottom:18px}
+.photo-caption small{color:var(--lime);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.photo-caption h3{font:800 29px/.95 "Barlow Condensed";margin:7px 0 5px}
+.photo-caption p{font-size:11px;color:#d1d9d1;margin:0}
+.photo-credit{font-size:10px;color:var(--muted);margin-top:12px}
+.bio-visual{background-image:linear-gradient(0deg,#07110de8,transparent 65%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20Santos%202011.jpg?width=1000');background-size:cover;background-position:center 25%}
+.bio-visual:before{content:"";display:none}
+.bio-mark{font-size:60px;text-shadow:0 4px 20px #000}
+.club{position:relative;overflow:hidden}
+.club:after{content:"";position:absolute;right:-20px;bottom:-35px;width:100px;height:100px;border:1px solid #c6f36a20;border-radius:50%;box-shadow:0 0 0 14px #c6f36a08,0 0 0 28px #c6f36a05}
+@media(max-width:850px){.photo-strip{grid-template-columns:1fr 1fr}.photo-card:first-child{grid-column:1/-1;min-height:360px}}
+@media(max-width:560px){.hero{background-position:58% center}.photo-strip{grid-template-columns:1fr}.photo-card:first-child{grid-column:auto}.photo-card{min-height:300px}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio">NEYMAR<span>.</span>JR</a><nav class="links" id="navlinks"><a href="#historia">História</a><a href="#carreira">Carreira</a><a href="#titulos">Conquistas</a><a href="#negocios">Negócios</a><a href="#legado">Legado</a><a href="#desafio">Jogar</a></nav><button class="menu" id="menubtn" aria-label="Abrir menu">MENU ☰</button></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio">NEYMAR<span>.</span>JR</a><nav class="links" id="navlinks"><a href="#historia">História</a><a href="#galeria">Galeria</a><a href="#carreira">Carreira</a><a href="#titulos">Conquistas</a><a href="#negocios">Negócios</a><a href="#legado">Legado</a><a href="#desafio">Jogar</a></nav><button class="menu" id="menubtn" aria-label="Abrir menu">MENU ☰</button></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Especial independente · Futebol brasileiro</div><h1>NEYMAR<br><em>JR.</em></h1><p>Talento, criatividade e uma trajetória que atravessou continentes. Conheça a carreira, os títulos, os projetos e o impacto de um dos nomes mais reconhecidos do futebol brasileiro.</p><div class="actions"><a class="btn primary" href="#carreira">Explorar carreira ↗</a><a class="btn ghost" href="#negocios">Além do futebol</a></div></div></section>
 <div class="wrap stats"><div class="statgrid"><div class="stat"><strong>1992</strong><small>Ano de nascimento</small></div><div class="stat"><strong>80</strong><small>Gols pelo Brasil*</small></div><div class="stat"><strong>2011</strong><small>Libertadores</small></div><div class="stat"><strong>2015</strong><small>Champions League</small></div></div></div>
 <section id="historia"><div class="wrap bio-grid reveal"><div class="bio-visual"><div class="bio-mark">O JOGO<br>É ARTE.</div></div><div class="bio-copy"><div class="tag">01 / Origem</div><h3>De Mogi das Cruzes para o mundo.</h3><p>Neymar da Silva Santos Júnior nasceu em 5 de fevereiro de 1992, em Mogi das Cruzes, São Paulo. Criado em uma família ligada ao futebol, desenvolveu cedo um estilo marcado por dribles, improviso e habilidade no um contra um.</p><p>Passou pelas categorias de base do futebol paulista e ganhou projeção nacional no Santos, onde estreou profissionalmente em 2009. A combinação de personalidade, técnica e capacidade de decidir partidas rapidamente o transformou em um dos principais talentos de sua geração.</p><div class="note">Perfil editorial: esta página reúne informações públicas e fontes de referência. Estatísticas podem variar conforme o critério de contagem e a atualização das bases.</div></div></div></section>
+
+<section id="galeria"><div class="wrap reveal"><div class="section-head"><div><div class="tag">02 / Galeria</div><h2>Momentos<br>em imagens.</h2></div><p>Registros de diferentes capítulos da carreira. As fotografias têm créditos e licenças indicados nas fontes.</p></div>
+<div class="photo-strip">
+<article class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20Santos%202011.jpg?width=1000" alt="Neymar atuando pelo Santos na final da Libertadores de 2011" loading="lazy"><div class="photo-caption"><small>2011 · Santos</small><h3>O começo de uma era</h3><p>A conquista da Libertadores marcou a história do clube.</p></div></article>
+<article class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20-%20FC%20Barcelona%20-%202015.jpg?width=1000" alt="Neymar em partida pelo Barcelona em 2015" loading="lazy"><div class="photo-caption"><small>2015 · Barcelona</small><h3>No topo da Europa</h3><p>Uma temporada de títulos e grandes atuações.</p></div></article>
+<article class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neymar%20Barcelona%20presentation%202.jpg?width=1000" alt="Neymar durante apresentação como jogador do Barcelona" loading="lazy"><div class="photo-caption"><small>2013 · Apresentação</small><h3>Um novo capítulo</h3><p>A chegada ao futebol espanhol.</p></div></article>
+</div>
+<p class="photo-credit">Créditos: Jimmy Baikovicius (Santos, CC BY-SA); Alex Fau (Barcelona, CC BY 2.0); Basc catala (apresentação, CC BY-SA 3.0). <a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Neymar" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:underline">Ver arquivos e licenças no Wikimedia Commons ↗</a></p>
+</div></section>
 <section id="carreira" style="background:#0b1710"><div class="wrap reveal"><div class="section-head"><div><div class="tag">02 / Caminho profissional</div><h2>Uma carreira<br>global.</h2></div><p>Do futebol brasileiro ao cenário internacional — uma trajetória marcada por grandes clubes, decisões importantes e momentos históricos.</p></div>
 <div class="timeline">
 <article class="club"><div class="year">2009—13</div><div class="badgeclub">Brasil</div><h3>Santos</h3><p>Estreia profissional, Copa do Brasil, Libertadores de 2011 e reconhecimento mundial.</p></article>
